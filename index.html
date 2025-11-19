@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konark Sun Temple - A Celestial Wonder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #feca57 75%, #ff9ff3 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #2d3436;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sun-rays {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,223,0,0.8) 0%, rgba(255,165,0,0.4) 50%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 5em;
+            color: #fff;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+            letter-spacing: 3px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: #fff;
+            font-size: 2em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 40px 0;
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #f093fb, #f5576c, #feca57, #4facfe);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 3em;
+            color: #6c5ce7;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #feca57, #ff6b6b);
+            border-radius: 2px;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .fact-card h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #feca57;
+        }
+
+        .fact-card p {
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .chariot-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .chariot-card {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .chariot-card:hover {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .chariot-card .number {
+            font-size: 4em;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .chariot-card .label {
+            font-size: 1.3em;
+            color: #2d3436;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            padding: 30px;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            border-left: 6px solid #6c5ce7;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(20px);
+        }
+
+        .timeline-year {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #6c5ce7;
+            margin-bottom: 10px;
+        }
+
+        .quote-section {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.5em;
+            color: #2d3436;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            margin: 40px 0;
+        }
+
+        .quote-section::before {
+            content: '"';
+            font-size: 5em;
+            color: rgba(0,0,0,0.1);
+            position: absolute;
+            margin-top: -40px;
+            margin-left: -30px;
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .arch-card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .arch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 15px;
+            padding: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .arch-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .arch-card h4 {
+            color: #6c5ce7;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .behind-scenes {
+            background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+            color: white;
+            padding: 80px 60px;
+            border-radius: 25px;
+            margin: 60px 0;
+        }
+
+        .behind-scenes h2 {
+            color: #feca57;
+        }
+
+        .bts-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .bts-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .bts-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #feca57;
+            transform: translateY(-5px);
+        }
+
+        .bts-card h3 {
+            color: #feca57;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .bts-card p {
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            margin: 40px 0;
+        }
+
+        .footer p {
+            font-size: 1.2em;
+            color: #2d3436;
+        }
+
+        .wheel-decoration {
+            width: 100px;
+            height: 100px;
+            border: 5px solid #feca57;
+            border-radius: 50%;
+            position: relative;
+            margin: 30px auto;
+            animation: rotate 10s linear infinite;
+        }
+
+        .wheel-decoration::before,
+        .wheel-decoration::after {
+            content: '';
+            position: absolute;
+            background: #feca57;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel-decoration::before {
+            width: 100%;
+            height: 5px;
+        }
+
+        .wheel-decoration::after {
+            width: 5px;
+            height: 100%;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2em; }
+            .hero-content { padding: 40px 20px; }
+            .section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="sun-rays"></div>
+        <div class="hero-content floating">
+            <h1>KONARK</h1>
+            <p class="subtitle">Where Stone Meets Sunlight</p>
+            <p class="subtitle" style="font-size: 1.2em; margin-top: 20px;">🏛️ UNESCO World Heritage Site 🌅</p>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>✨ The Celestial Chariot</h2>
+            <p style="font-size: 1.3em; line-height: 1.9; text-align: center; color: #2d3436;">
+                The Konark Sun Temple, built in 1250 CE by King Narasimhadeva I of the Eastern Ganga Dynasty, 
+                stands as a magnificent stone chariot dedicated to Surya, the Sun God. Located on the shores of 
+                the Bay of Bengal in Odisha, India, this architectural marvel represents the pinnacle of Kalinga architecture.
+            </p>
+            <div class="wheel-decoration"></div>
+        </div>
+
+        <div class="section">
+            <h2>🎨 The Divine Design</h2>
+            <div class="chariot-section">
+                <div class="chariot-card">
+                    <div class="number">24</div>
+                    <div class="label">Giant Wheels</div>
+                    <p style="margin-top: 15px;">Representing the 12 months, each paired into two cycles</p>
+                </div>
+                <div class="chariot-card">
+                    <div class="number">7</div>
+                    <div class="label">Stone Horses</div>
+                    <p style="margin-top: 15px;">Named after seven Sanskrit meters of prosody</p>
+                </div>
+                <div class="chariot-card">
+                    <div class="number">12</div>
+                    <div class="label">Feet Diameter</div>
+                    <p style="margin-top: 15px;">Each wheel serving as an accurate sundial</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📖 Key Facts & Features</h2>
+            
+            <div class="fact-card">
+                <h3>🏗️ Architectural Style</h3>
+                <p>The temple showcases the Kalinga style (Orissan architecture), a refined form of the Nagara style. 
+                It features a square plan with a sanctuary (deul) and assembly hall (jagamohana). The original structure 
+                would have stood over 225 feet tall, making it one of the tallest temples of its time.</p>
+            </div>
+
+            <div class="fact-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                <h3>🌅 Perfect Orientation</h3>
+                <p>The temple faces east, allowing the first rays of sunrise to strike the main entrance. 
+                This orientation was crucial as sunlight would illuminate the image of Surya in the sanctum sanctorum (Garbha Griha), 
+                creating a divine spectacle daily.</p>
+            </div>
+
+            <div class="fact-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                <h3>⏰ Ancient Time Machine</h3>
+                <p>The 24 massive wheels aren't just decorative - they function as sundials! Each wheel can calculate time 
+                accurately to the minute by observing the shadow cast by the spokes. The wheels have eight thick spokes with 
+                eight intermediate thin spokes.</p>
+            </div>
+
+            <div class="fact-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                <h3>🎭 Sculptural Magnificence</h3>
+                <p>The temple walls feature thousands of intricate carvings depicting gods, goddesses, musicians, dancers, 
+                animals, and scenes from Hindu epics like the Ramayana and Mahabharata. The erotic sculptures (Kama and Mithuna scenes) 
+                reflect tantric beliefs and celebrate the joy of life.</p>
+            </div>
+
+            <div class="fact-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                <h3>🪨 Stone Selection</h3>
+                <p>Three types of stone were used: Khondalite (primary structure), Chlorite (intricate carvings), and 
+                Laterite (foundation). The Khondalite rocks were sourced locally from the region.</p>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <p>"Here the language of stone surpasses the language of human."</p>
+            <p style="font-size: 0.8em; margin-top: 20px; font-style: normal;">- Common saying about Konark's artistry</p>
+        </div>
+
+        <div class="section">
+            <h2>🏛️ Architectural Elements</h2>
+            <div class="architecture-grid">
+                <div class="arch-card">
+                    <h4>Shikhara (Tower)</h4>
+                    <p>The main curvilinear tower once soared to great heights. Though now collapsed, it was the crowning glory of the temple.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Jagamohana (Assembly Hall)</h4>
+                    <p>The surviving structure, featuring a pyramidal roof built with receding platforms called pidhas.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Natya Mandira (Dance Hall)</h4>
+                    <p>A pillared hall where celestial dancers (apsaras) would perform, richly decorated with sculptures.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Bhoga Mandapa (Dining Hall)</h4>
+                    <p>Where offerings to the deity were prepared and distributed to devotees.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⏳ Journey Through Time</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1250 CE</div>
+                    <p><strong>The Beginning:</strong> King Narasimhadeva I commissions the temple after his victory over invading armies. 
+                    Legend says 1,200 artisans worked for 12 years under master builder Bisu Moharana.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">15th-16th Century</div>
+                    <p><strong>The Mystery:</strong> The main tower (deul) collapses. Various theories suggest invasion damage, 
+                    natural disasters, or structural issues. The exact cause remains debated by historians.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1803</div>
+                    <p><strong>Rediscovery:</strong> European sailors called it the "Black Pagoda" due to its dark appearance and use as a 
+                    navigational landmark in the Bay of Bengal.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1901-1903</div>
+                    <p><strong>Conservation Begins:</strong> British colonial authorities fill the interior with sand to prevent 
+                    complete collapse. This controversial decision saved the structure but sealed all entrances.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1939</div>
+                    <p><strong>ASI Takes Charge:</strong> The Archaeological Survey of India assumes responsibility for 
+                    preservation and maintenance.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1984</div>
+                    <p><strong>UNESCO Recognition:</strong> Declared a World Heritage Site for its architectural brilliance and 
+                    testimony to the spread of Sun worship in India.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔢 Sacred Symbolism</h2>
+            <div class="fact-card">
+                <h3>The Magic of Seven</h3>
+                <p>The seven horses pulling Surya's chariot represent multiple concepts:
+                • The seven days of the week
+                • The seven colors of the rainbow (VIBGYOR)
+                • The seven chakras in Hindu philosophy
+                • The seven musical notes (Sa Re Ga Ma Pa Dha Ni)
+                Named: Gayatri, Brihati, Ushnih, Jagati, Trishtubh, Anushtubh, and Pankti</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎪 Living Heritage</h2>
+            <div class="architecture-grid">
+                <div class="arch-card">
+                    <h4>Konark Dance Festival</h4>
+                    <p>Held annually in December, this five-day festival celebrates classical Indian dance forms in the temple's backdrop.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Light & Sound Show</h4>
+                    <p>An evening spectacle narrating the temple's history through visual effects and storytelling.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Chandrabhaga Mela</h4>
+                    <p>A major festival held every February, attracting thousands of devotees to this sacred site.</p>
+                </div>
+                <div class="arch-card">
+                    <h4>Cultural Icon</h4>
+                    <p>Featured on India's 10-rupee note, symbolizing the nation's rich architectural heritage.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="behind-scenes">
+            <h2>🎬 Behind the Scenes</h2>
+            <p style="text-align: center; font-size: 1.3em; margin-bottom: 30px; line-height: 1.8;">
+                Discover the fascinating stories, legends, and mysteries that surround this magnificent monument
+            </p>
+            
+            <div class="bts-content">
+                <div class="bts-card">
+                    <h3>🔮 The Magnetic Mystery</h3>
+                    <p>Legend claims that the temple used 63 tons of magnetite - 10 tons at the base and 53 tons at the top. 
+                    This magnetic arrangement supposedly made the main idol appear to float in mid-air. Some believe the 
+                    Portuguese removed the magnet, causing the structure's collapse. However, this remains unverified folklore.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>👨‍👦 Master Builder's Sacrifice</h3>
+                    <p>The legend of Bisu Moharana, the chief architect, tells of his 12-year dedication to the project. 
+                    When structural problems arose, his young son Dharmapada, born during construction, is said to have solved 
+                    them. The emotional story of their involvement adds a human dimension to this stone marvel.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>🌊 The Shifting Coastline</h3>
+                    <p>Originally built at the mouth of the Chandrabhaga River, the temple once stood closer to water. 
+                    Over centuries, the coastline receded, changing the temple's relationship with the sea. This geographical 
+                    shift affected both the temple's foundation and its symbolic connection to the rising sun over water.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>🚫 Why You Can't Enter</h3>
+                    <p>In 1903, British conservators made the controversial decision to fill the entire interior with sand and 
+                    seal all doorways to prevent collapse. An inscription at the site reads: "To Preserve this superb specimen of 
+                    old Indian Architecture the interior was filled in by order of The Hon'ble J.A.Bourdillon C.S.I. Lieutenant Governor 
+                    of Bengal A.D.1903." This preservation method saved the structure but eliminated interior access forever.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>📸 Colonial Reception</h3>
+                    <p>Victorian-era visitors had mixed reactions. While some admired its "elegance combined with massiveness," 
+                    others were scandalized by the erotic sculptures. This cultural clash reveals how different civilizations 
+                    viewed the integration of spirituality, art, and human sexuality.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>🗿 Scattered Treasures</h3>
+                    <p>Many original sculptures were removed during the 19th and early 20th centuries. Some now reside in museums 
+                    across India and abroad, while others were relocated to the Jagannath Temple in Puri. Excavations between 1900-1910 
+                    revealed the Mayadevi Temple and countless artifacts buried in sand.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>🌙 The Night That Never Was</h3>
+                    <p>Sailors navigating the Bay of Bengal could spot the temple's dark silhouette from miles away, earning it 
+                    the name "Black Pagoda." The nearby Jagannath Temple in Puri was called the "White Pagoda." These landmarks 
+                    were crucial for maritime navigation in the pre-GPS era.</p>
+                </div>
+
+                <div class="bts-card">
+                    <h3>🔬 Modern Conservation</h3>
+                    <p>Today's preservationists face unique challenges: weathering from coastal salt air, structural stress from 
+                    uneven sand settling, tourist footfall management, and moss growth on stones. The ASI employs cutting-edge 
+                    techniques including 3D scanning and chemical treatments to maintain this 750-year-old wonder.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; padding: 40px; background: rgba(254,202,87,0.2); border-radius: 15px; border: 2px solid #feca57;">
+                <h3 style="color: #feca57; font-size: 2em; margin-bottom: 20px; text-align: center;">💡 Fun Facts</h3>
+                <ul style="font-size: 1.2em; line-height: 2.2; list-style: none;">
+                    <li>🎯 The name "Konark" combines "Kona" (corner/angle) and "Arka" (sun)</li>
+                    <li>🎨 Every inch of the temple tells a story through intricate stone carvings</li>
+                    <li>🏛️ If the main tower still stood, it would be taller than the Jagannath Temple</li>
+                    <li>📐 The wheels are so precisely carved they can tell time down to the minute</li>
+                    <li>🌍 It represents the culmination of 500 years of temple architecture evolution</li>
+                    <li>🎭 Over 2,000 elephants are depicted in various postures around the base</li>
+                    <li>☀️ The temple was designed so sunlight would touch the deity's feet first, then rise to the face</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="wheel-decoration" style="width: 80px; height: 80px;"></div>
+            <p style="font-size: 1.5em; font-weight: bold; color: #6c5ce7; margin: 20px 0;">
+                The Konark Sun Temple
+            </p>
+            <p>A Testament to Human Creativity and Divine Inspiration</p>
+            <p style="margin-top: 20px; font-style: italic; color: #636e72;">
+                "Where every stone sings the glory of the Sun God"
+            </p>
+            <p style="margin-top: 30px; font-size: 0.9em;">
+                UNESCO World Heritage Site since 1984 | Located in Odisha, India
+            </p>
+        </div>
+    </div>
+</body>
+</html>
